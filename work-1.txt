@@ -1,2 +1,3 @@
 在jingos的jingpad c1安装反重力  chatgpt  vscode以及向日葵
-jingos基于ubuntu20
+局域网同步在：/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1
+不能直接升级到ubuntu24系统  会导致Jingos组件损坏
