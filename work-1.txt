@@ -1,3 +1,40 @@
+根据此前已经核实的系统信息：
+项目	实际版本
+系统	JingOS Preview 1.2.0
+基础系统	Ubuntu 20.04 Focal
+架构	ARM64
+KDE Plasma	5.20.5
+内核	4.14.133
+libwayland-client	1.18.0
+xdg-desktop-portal	1.8.0
+xdg-desktop-portal-kde	5.20.5
+PipeWire	0.3.20
 在jingos的jingpad c1安装反重力  chatgpt  vscode以及向日葵
 局域网同步在：/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1
 不能直接升级到ubuntu24系统  会导致Jingos组件损坏
+===
+candidate$ 
+stephen@JingOS:~/portal-candidate$ 
+stephen@JingOS:~/portal-candidate$ ls /dev/disk/by-partlabel*
+boot   fbootlogo  logo        metadata  nr_agdsp    nr_fixnv1  nr_nrdsp1  nr_pmsys       nr_sml    nr_v3phy  prodnv    rootfs   socko      teecfg      trustos_bak  uboot_log  vbmeta_bak     vendor
+cache  gnssmodem  lowbattery  misc      nr_boot     nr_fixnv2  nr_nrdsp2  nr_runtimenv1  nr_spl    odmko     recovery  sml      sysdumpdb  teecfg_bak  uboot        userdata   vbmeta_system  wcnmodem
+dtbo   l_agdsp    l_pmsys     miscdata  nr_deltanv  nr_modem   nr_nrphy   nr_runtimenv2  nr_uboot  persist   rfactory  sml_bak  system     trustos     uboot_bak    vbmeta     vbmeta_vendor
+
+===
+/dev/disk/by-partlabel/rootfs   40G  5.7G   34G  15% /
+====
+youyou@ubuntu2004:~/stephen/XR_T710/vendor/sprd/tools/ota/otatool/prebuilts/linux-x86/ota/pac_tools/unpac_perl$ 
+youyou@ubuntu2004:~/stephen/XR_T710/vendor/sprd/tools/ota/otatool/prebuilts/linux-x86/ota/pac_tools/unpac_perl$ ./unpac.pl -pac /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/S813_Jingling_A1_20220119_1812_uMCP_user.pac  -out /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file  -S -D
+
+arg num:6
+
+
+--------------------------------------
+-pac /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/S813_Jingling_A1_20220119_1812_uMCP_user.pac -out /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file -S -D 
+--------------------------------------
+
+unpacket Path	:/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file/
+
+sprd pac.
+
+
