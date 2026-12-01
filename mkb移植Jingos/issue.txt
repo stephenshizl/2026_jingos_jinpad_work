@@ -1,0 +1,119 @@
+背景：
+jingpad a1 c1都是基于mkc，有android版本和jingos版本
+jingpad mkb是最早的硬件版本，只有android版本，与jingpad a1 c1硬件的不同是屏幕尺寸的不同。
+其他硬件相同。
+jingpad a1 c1 的android10的系统源码修改lcd和tp后下载到jingpad mkb运行完成正常。
+需求：目前有mkb的android源码，有jingpad a1 c1 的jingos镜像。
+想要把mkb也可以运行jingos，目前尝试过把Jingos的boot.img dtb.img uboot替换为mkb的，jingos可以运行起来，
+但是进入Jingos后系统不亮。
+
+相关资源和代码:
+ssh youyou@192.168.9.104  密码:qwer1234
+1:jingos固件:
+/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/S813_Jingling_A1_20220119_1812_uMCP_user.pac --->jingos的展锐总pac
+2：/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file下面是把S813_Jingling_A1_20220119_1812_uMCP_user.pac解压后的文件
+解压方式为：
+youyou@ubuntu2004:~/stephen/XR_T710/vendor/sprd/tools/ota/otatool/prebuilts/linux-x86/ota/pac_tools/unpac_perl$ ./unpac.pl -pac /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/S813_Jingling_A1_20220119_1812_uMCP_user.pac  -out /mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file  -S -D
+
+但是rootfs.img不是文件系统，我怀疑解压是不是脚本存在问题:
+youyou@ubuntu2004:/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file$ file rootfs.img 
+rootfs.img: ASCII text
+youyou@ubuntu2004:/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file$ file rfactory.img 
+rfactory.img: Android sparse image, version: 1.0, Total of 1835008 4096-byte output blocks in 645 input chunks.
+youyou@ubuntu2004:/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/file$ 
+
+====
+3:jingos的arm64的jingpad c1的文件系统
+/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/jingos_rootfs
+这是原始的系统
+
+4：jingpad_ubuntuport_rootfs的文件系统：
+/mnt/data3t/builddata/src/work/2026_jingos_jinpad_work_1/image/jingpad_ubuntuport_rootfs
+这是在jingpad c1运行的ubuntu ports系统。
+
+5：mkb的android源码：
+ssh stephen@192.168.10.137  密码: youyoutech
+代码:/home/stephen/work/t710-andoid/T710_Android10/source
+分支:jingpad
+log提交看 在jingpad c1上修改了屏幕:
+stephen@stephen-virtual-machine:~/work/t710-andoid/T710_Android10/source$ git  log  
+commit a79dacd16d4ccacda1b272391ba9b0f31ff728ce (HEAD -> jingpad, origin/jingpad-ril-debug, origin/jingpad, jingpad-ril-debug)
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 21:55:34 2022 +0800
+
+    修改logo for 3h10u
+
+commit 0146450e17f48222584836a0b3e219a3553938df
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 21:51:42 2022 +0800
+
+    3h10u修改
+
+commit c92755c8ee870de48dbcf613d8a4aef9b63604e7
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 21:51:03 2022 +0800
+
+    3h10u亮屏修改
+
+commit abe7abe5b40b443bf3bcad5b2abe55738b4f2fd0
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 14:15:15 2022 +0800
+
+    MKB 屏幕修改
+
+commit a2dd15d412e119cc0fcc0ee24c2561b984b0c8b4
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 10:59:24 2022 +0800
+
+    下载xml修改
+
+commit a054a5dea9fcf09f51bf4ac7dd16b85c8d5de5e3
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 10:57:18 2022 +0800
+
+    修改下载文件
+
+commit 005f8f2852741c3f3402c4b486ffb98e42986c48
+Author: stephen <shizl@youyoutech.net>
+Date:   Thu May 26 10:56:11 2022 +0800
+
+    添加需要编译的文件 for 2h10u
+
+commit e3f6cf11344abba4e114b3d159cd2575d1cc8aba (origin/master, origin/jingpad-MKC, master, jingpad-MKC, =a)
+Author: stephen <shizl@youyoutech.net>
+Date:   Fri Mar 18 21:27:01 2022 +0800
+
+    add compile cmd
+
+commit ae5771df179693653679d4a0a4a7cefb959e381a
+
+6:开源社区的资料:
+ssh stephen@192.168.10.137  密码: youyoutech
+资料：/home/stephen/work/Halium
+stephen@stephen-virtual-machine:~/work/Halium$ ls
+git  halium-boot-ramdisk.img  halium-learning  jingpad-a1-master  jingpad-a1-master.zip
+
+
+目标：基于这些资料实现mkb运行jingos,重点看下是否jingos对屏幕分辨率的适配。
+
+
+7：目前adb shell连接了mkb，可以查看一些信息
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
