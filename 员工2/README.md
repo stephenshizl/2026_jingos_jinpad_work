@@ -57,6 +57,7 @@
 | `07-Mihomo-TUN安装与验证.md` | TUN、路由、DNS、TCP/UDP 和多网络管理器 | 当前网络已验证；home/travel profile 与跨网测试待完成 |
 | `08-TigerVNC-独立虚拟桌面部署报告_20261204.md` | TigerVNC + XFCE 独立虚拟桌面安装、配置、安全边界及验收 | Viewer 已连接；手动启停，不影响原 JingOS Wayland |
 | `09-TigerVNC-HANDOFF_20261204.md` | TigerVNC 当前状态、命令、待办和交接约束 | 已交接；ASUS 公网 SSH 转发待外网验收 |
+| `10-ToDesk替换向日葵可行性评估与验证方案_20261204.md` | 向日葵故障复盘、ToDesk ARM64/Wayland 官方资料、兼容性分析和安全验证流程 | 调研已完成；ToDesk 尚未在 JingPad 安装实测 |
 
 ## TigerVNC Skills
 
@@ -141,7 +142,7 @@ bash ~/Applications/installers/verify-jingpad.sh
 
 ## 重要未完成项
 
-1. 向日葵 GUI 闪退通过 `unset LD_LIBRARY_PATH`、`GDK_BACKEND=x11` wrapper 规避；但其他电脑控制 JingOS 的屏幕采集链路仍未修复。
+1. 向日葵 GUI 闪退通过 `unset LD_LIBRARY_PATH`、`GDK_BACKEND=x11` wrapper 规避；但其他电脑控制 JingOS 的屏幕采集链路仍未修复。ToDesk 官方资料显示 ARM64 下载类别及 Wayland 支持更新，具体 JingOS 兼容性尚待设备实测，详见报告 10。
 2. ChatGPT / Antigravity 桌面入口已建立；应在 JingOS 图形桌面验证 Home 图标、启动和重启持久性。
 3. Mihomo 当前公司 profile 使用 `youyou_hs_5G` 与 `192.168.9.217:7897`；家庭和出差 profile 仍是占位配置，不能假定换网后已自动工作。
 4. JingOS 曾出现首次启动停留静态 Logo、第二次重启才正常启动的现象；尚无已验证修复结论。
